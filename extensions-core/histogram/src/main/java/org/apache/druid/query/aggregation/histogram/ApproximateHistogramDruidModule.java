@@ -25,6 +25,10 @@ import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import com.google.inject.Binder;
 import org.apache.druid.initialization.DruidModule;
+import org.apache.druid.query.aggregation.histogram.sql.FixedBucketsHistogramMaxOperatorConversion;
+import org.apache.druid.query.aggregation.histogram.sql.FixedBucketsHistogramMinOperatorConversion;
+import org.apache.druid.query.aggregation.histogram.sql.FixedBucketsHistogramObjectSqlAggregator;
+import org.apache.druid.query.aggregation.histogram.sql.FixedBucketsHistogramQuantileOperatorConversion;
 import org.apache.druid.query.aggregation.histogram.sql.FixedBucketsHistogramQuantileSqlAggregator;
 import org.apache.druid.query.aggregation.histogram.sql.QuantileSqlAggregator;
 import org.apache.druid.segment.serde.ComplexMetrics;
@@ -61,6 +65,10 @@ public class ApproximateHistogramDruidModule implements DruidModule
     registerSerde();
     SqlBindings.addAggregator(binder, QuantileSqlAggregator.class);
     SqlBindings.addAggregator(binder, FixedBucketsHistogramQuantileSqlAggregator.class);
+    SqlBindings.addAggregator(binder, FixedBucketsHistogramObjectSqlAggregator.class);
+    SqlBindings.addOperatorConversion(binder, FixedBucketsHistogramQuantileOperatorConversion.class);
+    SqlBindings.addOperatorConversion(binder, FixedBucketsHistogramMinOperatorConversion.class);
+    SqlBindings.addOperatorConversion(binder, FixedBucketsHistogramMaxOperatorConversion.class);
   }
 
   @VisibleForTesting

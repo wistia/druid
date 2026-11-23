@@ -104,6 +104,10 @@ The fixed buckets histogram aggregator builds a histogram on a numeric column, w
 
 This histogram supports the min/max/quantiles post-aggregators but does not support the bucketing post-aggregators.
 
+### SQL functions
+
+In Druid SQL, use `APPROX_QUANTILE_FIXED_BUCKETS` to compute a quantile directly, or `FIXED_BUCKETS_HISTOGRAM` to build a histogram that you can pass to `FIXED_BUCKETS_HISTOGRAM_QUANTILE`, `FIXED_BUCKETS_HISTOGRAM_MIN`, and `FIXED_BUCKETS_HISTOGRAM_MAX`. See [aggregation functions](../../querying/sql-aggregations.md) and [fixed buckets histogram functions](../../querying/sql-scalar.md#fixed-buckets-histogram-functions).
+
 ### When to use
 
 The accuracy/usefulness of the fixed buckets histogram is extremely data-dependent; it is provided to support special use cases where the user has a great deal of prior information about the data being aggregated and knows that a fixed buckets implementation is suitable.

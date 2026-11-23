@@ -2749,6 +2749,97 @@ Returns the following:
 
 [Learn more](sql-window-functions.md#window-function-reference)
 
+## FIXED_BUCKETS_HISTOGRAM
+
+Creates a fixed buckets histogram on a numeric column or a fixed buckets histogram column. See [Fixed buckets histogram](../development/extensions-core/approximate-histograms.md#fixed-buckets-histogram) for a description of parameters. Returns a `COMPLEX<fixedBucketsHistogram>` value that you can pass to `FIXED_BUCKETS_HISTOGRAM_QUANTILE`, `FIXED_BUCKETS_HISTOGRAM_MIN`, or `FIXED_BUCKETS_HISTOGRAM_MAX`, or store in a table with INSERT or REPLACE.
+
+* **Syntax:** `FIXED_BUCKETS_HISTOGRAM(expr, numBuckets, lowerLimit, upperLimit, [outlierHandlingMode])`
+* **Function type:** Aggregation
+
+<details>
+<summary>Example</summary>
+
+The following example creates a histogram on the `Distance` column from the `flight-carriers` datasource for each airline. The histogram has 10 buckets, a lower limit of zero, an upper limit of 2500, and ignores outlier values. Each histogram is returned as a Base64-encoded string.
+
+```sql
+SELECT "Reporting_Airline", FIXED_BUCKETS_HISTOGRAM("Distance", 10, 0, 2500, 'ignore') AS "distance_histogram"
+FROM "flight-carriers"
+GROUP BY 1
+```
+
+</details>
+
+[Learn more](sql-aggregations.md)
+
+## FIXED_BUCKETS_HISTOGRAM_MAX
+
+Returns the maximum value added to a fixed buckets histogram. Outliers are not counted unless the histogram uses the `clip` outlier handling mode.
+
+* **Syntax:** `FIXED_BUCKETS_HISTOGRAM_MAX(expr)`
+* **Function type:** Scalar, histogram
+
+<details>
+<summary>Example</summary>
+
+The following example returns the longest distance below 2500 in the `flight-carriers` datasource.
+
+```sql
+SELECT FIXED_BUCKETS_HISTOGRAM_MAX(FIXED_BUCKETS_HISTOGRAM("Distance", 10, 0, 2500, 'ignore')) AS "max_distance"
+FROM "flight-carriers"
+```
+
+</details>
+
+[Learn more](sql-scalar.md#fixed-buckets-histogram-functions)
+
+## FIXED_BUCKETS_HISTOGRAM_MIN
+
+Returns the minimum value added to a fixed buckets histogram. Outliers are not counted unless the histogram uses the `clip` outlier handling mode.
+
+* **Syntax:** `FIXED_BUCKETS_HISTOGRAM_MIN(expr)`
+* **Function type:** Scalar, histogram
+
+<details>
+<summary>Example</summary>
+
+The following example returns the shortest distance in the `flight-carriers` datasource.
+
+```sql
+SELECT FIXED_BUCKETS_HISTOGRAM_MIN(FIXED_BUCKETS_HISTOGRAM("Distance", 10, 0, 2500, 'ignore')) AS "min_distance"
+FROM "flight-carriers"
+```
+
+</details>
+
+[Learn more](sql-scalar.md#fixed-buckets-histogram-functions)
+
+## FIXED_BUCKETS_HISTOGRAM_QUANTILE
+
+Returns the approximate quantile corresponding to a probability from a fixed buckets histogram.
+
+* **Syntax:** `FIXED_BUCKETS_HISTOGRAM_QUANTILE(expr, probability)`
+* **Function type:** Scalar, histogram
+
+<details>
+<summary>Example</summary>
+
+The following example approximates the median of the `Distance` column from the `flight-carriers` datasource, using the same histogram as the `APPROX_QUANTILE_FIXED_BUCKETS` example.
+
+```sql
+SELECT FIXED_BUCKETS_HISTOGRAM_QUANTILE(FIXED_BUCKETS_HISTOGRAM("Distance", 10, 0, 2500, 'ignore'), 0.5) AS "estimate_median"
+FROM "flight-carriers"
+```
+
+Returns the following:
+
+| `estimate_median` |
+| -- |
+| `571.6983032226562` |
+
+</details>
+
+[Learn more](sql-scalar.md#fixed-buckets-histogram-functions)
+
 ## FLOOR
 
 ### Date and time

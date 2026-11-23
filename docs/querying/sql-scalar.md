@@ -259,6 +259,17 @@ The [DataSketches extension](../development/extensions-core/datasketches-extensi
 |`DS_RANK(expr, value)`|Returns an approximation to the rank of a given value that is the fraction of the distribution less than that value from a quantiles sketch. `expr` must return a quantiles sketch.|
 |`DS_QUANTILE_SUMMARY(expr)`|Returns a string summary of a quantiles sketch, useful for debugging. `expr` must return a quantiles sketch.|
 
+### Fixed buckets histogram functions
+
+The following functions operate on [fixed buckets histograms](../development/extensions-core/approximate-histograms.md#fixed-buckets-histogram), such as the output of the `FIXED_BUCKETS_HISTOGRAM` [aggregation function](sql-aggregations.md).
+The [approximate histogram extension](../development/extensions-core/approximate-histograms.md) must be loaded to use the following functions.
+
+|Function|Notes|
+|--------|-----|
+|`FIXED_BUCKETS_HISTOGRAM_QUANTILE(expr, probability)`|Returns the approximate quantile corresponding to `probability` from a fixed buckets histogram. `probability` should be between 0 and 1. `expr` must return a fixed buckets histogram.|
+|`FIXED_BUCKETS_HISTOGRAM_MIN(expr)`|Returns the minimum value added to a fixed buckets histogram. Outliers are not counted unless the histogram uses the `clip` outlier handling mode. `expr` must return a fixed buckets histogram.|
+|`FIXED_BUCKETS_HISTOGRAM_MAX(expr)`|Returns the maximum value added to a fixed buckets histogram. Outliers are not counted unless the histogram uses the `clip` outlier handling mode. `expr` must return a fixed buckets histogram.|
+
 ### Tuple sketch functions
 
 The following functions operate on [tuple sketches](../development/extensions-core/datasketches-tuple.md).
